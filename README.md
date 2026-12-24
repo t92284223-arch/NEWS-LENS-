@@ -75,6 +75,23 @@ Official API overview: https://help.x.com/en/rules-and-policies/x-api
 
 Keep API keys private. Do not commit them to GitHub or share them in screenshots. If you close the terminal, set the environment variables again before restarting the backend.
 
+## Deploy to Vercel
+
+Push the repository to GitHub, then import it at https://vercel.com/new. Vercel will use `vercel.json` to build the React frontend and expose the FastAPI app at `/api/*`.
+
+In the Vercel project settings, add optional environment variables:
+
+- `GOOGLE_FACT_CHECK_API_KEY`
+- `X_BEARER_TOKEN`
+
+Before deploying, ensure `backend/model.joblib` is present and committed. It is not generated during the Vercel build.
+
+Limitations on Vercel:
+
+- SQLite history is stored on the serverless runtime and can reset between deployments or cold starts. Use a persistent database for production history.
+- The Tesseract executable is not included by this repository, so image OCR may be unavailable in serverless deployment.
+- Vercel environment variables are required for live fact-check and X features.
+
 ## API endpoints
 
 - `GET /health` — backend status and optional integration configuration.

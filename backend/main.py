@@ -10,14 +10,13 @@ import requests
 import feedparser
 from PIL import Image, UnidentifiedImageError
 import pytesseract
-pytesseract.pytesseract.tesseract_cmd = r"C:\Program Files\Tesseract-OCR\tesseract.exe"
 from fastapi import FastAPI, HTTPException, UploadFile, File, Query
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 MODEL_PATH = os.path.join(HERE, "model.joblib")
-DB_PATH = os.path.join(HERE, "predictions.db")
+DB_PATH = os.getenv("DATABASE_PATH", os.path.join(HERE, "predictions.db"))
 MAX_IMAGE_BYTES = 8 * 1024 * 1024
 
 app = FastAPI(

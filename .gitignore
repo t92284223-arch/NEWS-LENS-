@@ -1,5 +1,4 @@
 backend/*.csv
-backend/*.joblib
 backend/*.db
 .venv/
 __pycache__/
