@@ -1,4 +1,4 @@
 {
-  "buildCommand": "cd ../frontend && npm install && npm run build",
-  "outputDirectory": "../frontend/dist"
+  "buildCommand": "cd ../frontend && npm install && npm run build && rm -rf ../backend/dist && cp -r dist ../backend/dist",
+  "outputDirectory": "backend/dist"
 }
