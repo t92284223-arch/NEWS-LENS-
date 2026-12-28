@@ -12,6 +12,7 @@ from PIL import Image, UnidentifiedImageError
 import pytesseract
 from fastapi import FastAPI, HTTPException, UploadFile, File, Query
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -255,3 +256,10 @@ def clear_history():
     with db() as conn:
         conn.execute("DELETE FROM predictions")
     return {"cleared": True}
+
+
+FRONTEND_DIR = os.path.join(HERE, "dist")
+if not os.path.isdir(FRONTEND_DIR):
+    FRONTEND_DIR = os.path.join(os.path.dirname(HERE), "frontend", "dist")
+if os.path.isdir(FRONTEND_DIR):
+    app.mount("/", StaticFiles(directory=FRONTEND_DIR, html=True), name="frontend")
