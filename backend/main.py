@@ -16,7 +16,10 @@ from pydantic import BaseModel, Field
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 MODEL_PATH = os.path.join(HERE, "model.joblib")
-DB_PATH = os.getenv("DATABASE_PATH", os.path.join(HERE, "predictions.db"))
+DB_PATH = os.getenv(
+    "DATABASE_PATH",
+    "/tmp/predictions.db" if os.getenv("VERCEL") else os.path.join(HERE, "predictions.db"),
+)
 MAX_IMAGE_BYTES = 8 * 1024 * 1024
 
 app = FastAPI(
