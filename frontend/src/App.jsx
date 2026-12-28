@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 
-const API = import.meta.env.VITE_API_URL || "/api";
+const API = import.meta.env.VITE_API_URL || (import.meta.env.PROD ? "" : "/api");
 const sample = "The local council published its meeting agenda and announced that engineers will inspect the bridge before it reopens to traffic.";
 
 export default function App() {
